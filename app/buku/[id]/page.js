@@ -16,7 +16,7 @@ export default function HalamanDetailBuku({ params }) {
 }
 
 async function DetailBuku({ params }) {
-  const { id } = await params;
+  const { id } = await params; // id dari URL selalu berupa teks, misalnya "7"
   const buku = daftarBuku.find((b) => b.id === Number(id));
   if (!buku) notFound();
 
