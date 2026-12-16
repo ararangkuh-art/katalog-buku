@@ -1,4 +1,4 @@
-// app/page.js — beranda: judul, sambutan, dan dua kartu menu
+// app/page.js — beranda: judul, sambutan, dan kartu menu
 import Link from "next/link";
 
 export default function Beranda() {
@@ -7,8 +7,10 @@ export default function Beranda() {
       <h1 className="text-3xl font-bold">Katalog Buku</h1>
       <p className="text-slate-600">Aplikasi sederhana untuk mencatat buku dan kategorinya.</p>
       <div className="grid gap-4 md:grid-cols-2">
-        <KartuMenu judul="Buku" keterangan="Lihat dan cari daftar buku." href="/buku" />
-        <KartuMenu judul="Kategori" keterangan="Lihat daftar kategori buku." href="/kategori" />
+        <KartuMenu judul="Buku" keterangan="Cari, tambah, ubah, dan hapus buku." href="/buku" />
+        <KartuMenu judul="Kategori" keterangan="Tambah, ubah, dan hapus kategori." href="/kategori" />
+        <KartuMenu judul="Tentang" keterangan="Penjelasan singkat tentang aplikasi ini." href="/tentang" />
+        <KartuMenu judul="Filter" keterangan="Saring buku berdasarkan kategori." href="/filter" />
       </div>
     </div>
   );

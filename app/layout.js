@@ -22,6 +22,12 @@ export default function RootLayout({ children }) {
             <Link href="/kategori" className="hover:underline">
               Kategori
             </Link>
+            <Link href="/tentang" className="hover:underline">
+              Tentang
+            </Link>
+            <Link href="/filter" className="hover:underline">
+              Filter
+            </Link>
           </nav>
         </header>
         <main className="mx-auto max-w-4xl px-4 py-8">{children}</main>

@@ -1,4 +1,3 @@
-// prisma/schema.prisma — struktur database ditulis sebagai model Prisma
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
@@ -11,7 +10,7 @@ datasource db {
 model Kategori {
   id   Int    @id @default(autoincrement())
   nama String @unique @db.VarChar(50)
-  buku Buku[] // satu kategori memiliki banyak buku
+  buku Buku[]
 
   @@map("kategori")
 }
@@ -23,7 +22,9 @@ model Buku {
   tahun      Int      @db.SmallInt
   stok       Int      @default(0)
   kategoriId Int      @map("kategori_id")
+  penerbit   String   @default("-") @db.VarChar(100)
   kategori   Kategori @relation(fields: [kategoriId], references: [id])
 
+  @@index([kategoriId], map: "buku_kategori_id_fkey")
   @@map("buku")
 }
